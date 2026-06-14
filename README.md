@@ -1,6 +1,6 @@
 # YouTube Video Player — Android (Kotlin)
 
-> **Native Android app integrating YouTube Data API v3 with android-youtube-player for in-app fullscreen video playback, metadata display, and graceful error handling.**
+> **Native Android app integrating the YouTube API for in-app video playback by entering a video ID.**
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.8+-purple.svg)](https://kotlinlang.org/)
 [![Android](https://img.shields.io/badge/Android-API_24+-green.svg)](https://developer.android.com/)
@@ -10,39 +10,27 @@
 
 ## Overview
 
-This native Android application demonstrates full integration of the **YouTube Data API v3** with the **android-youtube-player** library for seamless in-app video streaming. Users enter a YouTube video ID to launch fullscreen playback alongside rich metadata (title, channel, view count).
+Our application consists of **2 interfaces**:
+
+1. **Search Interface** — displays an input text field where the user enters the ID of any YouTube video (the last part of the URL after `?v=`). After pressing the search button, the app moves to the next interface.
+2. **Player Interface** — displays the video the user requested.
+
+We used the YouTube database through the **YouTube API**, and the backend player implementation is powered by [android-youtube-player](https://github.com/PierfrancescoSoffritti/android-youtube-player/tree/a9b5a70292b00f7b2f61d79d2debea22462a0c85).
 
 ---
 
-## Features
+## Example
 
-- **In-app fullscreen playback** — no redirect to YouTube app; plays directly in the application
-- **Video metadata** — title, channel name, view count, publish date from YouTube Data API v3
-- **Thumbnail loading** — high-resolution thumbnails via Glide with placeholder
-- **Playback controls** — play/pause, seek bar, fullscreen toggle
-- **Error handling** — graceful 403 (API quota) and 404 (video not found) states
-- **Responsive layout** — portrait and landscape orientation support
+```
+https://www.youtube.com/watch?v=_I4c-Al9hCI
+```
+The last part (`_I4c-Al9hCI`) is the video ID to enter.
 
 ---
 
-## Architecture
+## Demo
 
-```
-User Input: Video ID
-        │
-   YouTube Data API v3
-   (Retrofit + Gson)
-        │
-   VideoMetadataModel
-   - title, channel, views
-   - thumbnail URL
-        │
-   ┌──────┼──────┐
-   │            │
-Metadata   android-youtube-player
-Card       (Fullscreen Player)
-(Glide)    (IFrameAPI wrapper)
-```
+https://user-images.githubusercontent.com/83555471/209549100-c8f301cb-e3f7-4894-a589-6b9a82546ed5.mp4
 
 ---
 
@@ -51,53 +39,14 @@ Card       (Fullscreen Player)
 | Component | Library/Technology |
 |---|---|
 | Language | Kotlin |
-| UI | XML Layouts + ViewBinding |
-| Network | Retrofit2 + Gson Converter |
-| Image Loading | Glide |
 | Video Player | [android-youtube-player](https://github.com/PierfrancescoSoffritti/android-youtube-player) |
-| API | YouTube Data API v3 |
-| Min SDK | API 24 (Android 7.0) |
-
----
-
-## Setup
-
-### 1. Get YouTube Data API Key
-1. Go to [Google Cloud Console](https://console.cloud.google.com/)
-2. Create a project and enable **YouTube Data API v3**
-3. Create an API key (restrict to Android apps for production)
-
-### 2. Add API Key
-```kotlin
-// app/src/main/java/com/example/youtube/Constants.kt
-object Constants {
-    const val API_KEY = "YOUR_YOUTUBE_DATA_API_KEY"
-    const val BASE_URL = "https://www.googleapis.com/youtube/v3/"
-}
-```
-
-### 3. Run
-```bash
-git clone https://github.com/tamer017/youtube_video_player.git
-# Open in Android Studio
-# Sync Gradle, add API key, Run on device/emulator
-```
-
----
-
-## Error States
-
-| Error | Cause | Handling |
-|---|---|—|
-| `403` | API quota exceeded (10,000 units/day free tier) | Shows quota warning message |
-| `404` | Video ID not found or deleted | Shows "Video not found" message |
-| Network | No internet connection | Shows retry button |
+| API | YouTube Data API |
 
 ---
 
 ## Skills & Concepts
 
-`Android Development` `Kotlin` `YouTube Data API v3` `Retrofit` `Glide` `ViewBinding` `REST APIs` `Media Playback` `Error Handling` `API Integration`
+`Android Development` `Kotlin` `YouTube API` `Mobile UI` `REST APIs` `Media Playback`
 
 ---
 
